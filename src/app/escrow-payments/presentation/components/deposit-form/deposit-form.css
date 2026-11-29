@@ -73,6 +73,9 @@
   letter-spacing: 0.14em;
 }
 
+.face footer { flex-wrap: wrap; }
+.face footer > div { min-width: 0; overflow-wrap: anywhere; }
+
 .face small {
   display: block;
   color: rgba(255, 255, 255, 0.72);
@@ -188,6 +191,9 @@
 @media screen and (max-width: 860px) {
   .deposit__grid,
   .pair {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
+
+  .panel, .panel label, .panel input { min-width: 0; }
+  .panel input { font-size: 16px; }
 }
