@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
-import { provideRouter } from '@angular/router';
+import { provideRouter, Router } from '@angular/router';
 import { provideTranslateService, TranslateService } from '@ngx-translate/core';
 import { App } from './app';
 import { routes } from './app.routes';
@@ -31,6 +31,7 @@ describe('App', () => {
   it('should render the login screen', async () => {
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
+    await TestBed.inject(Router).navigateByUrl('/login');
     await fixture.whenStable();
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
