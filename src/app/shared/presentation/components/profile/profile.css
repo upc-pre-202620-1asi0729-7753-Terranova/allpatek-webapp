@@ -36,6 +36,18 @@
   border-color: #52b788;
 }
 
+.profile input.input--invalid:not([readonly]) {
+  border-color: #e76f51;
+}
+
+.field-error {
+  color: #e76f51;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
 .hero,
 .card {
   border: 1px solid rgba(255, 255, 255, 0.1);
@@ -196,6 +208,7 @@
 }
 
 .field input {
+  min-width: 0;
   border: 0;
   background: transparent;
   padding-right: 0;
@@ -235,6 +248,11 @@
   font: 700 14px/normal Inter, sans-serif;
 }
 
+.save:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
 .cancel {
   color: #9ca3af;
   font: 600 14px/normal Inter, sans-serif;
@@ -245,5 +263,57 @@
   .grid {
     display: flex;
     flex-direction: column;
+  }
+}
+
+@media screen and (max-width: 640px) {
+  .hero__identity {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .hero__identity > div,
+  .profile label {
+    min-width: 0;
+  }
+
+  .hero h2,
+  .hero p,
+  .card__note {
+    overflow-wrap: anywhere;
+  }
+
+  .field {
+    flex-wrap: wrap;
+    padding: 0;
+  }
+
+  .field input {
+    flex: 1 1 160px;
+    padding-right: 12px;
+  }
+
+  .verified {
+    padding: 0 12px 8px;
+  }
+
+  .profile__actions {
+    flex-wrap: wrap;
+  }
+
+  .edit,
+  .save,
+  .cancel {
+    justify-content: center;
+    min-height: 44px;
+  }
+
+  .edit {
+    width: 100%;
+  }
+
+  .save,
+  .cancel {
+    flex: 1 1 120px;
   }
 }

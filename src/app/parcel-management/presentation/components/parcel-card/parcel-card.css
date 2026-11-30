@@ -165,3 +165,46 @@
   font-weight: 600;
   text-align: center;
 }
+
+.card {
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.card--link:hover {
+  transform: translateY(-2px);
+}
+
+.card__photo {
+  transition: filter 0.2s ease;
+}
+
+.card--link:hover .card__photo {
+  filter: brightness(1.06);
+}
+
+@media screen and (max-width: 760px) {
+  .card__heading h3 {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .facts div {
+    flex-wrap: wrap;
+    gap: 4px 12px;
+  }
+
+  .facts dd {
+    max-width: 100%;
+    margin-left: auto;
+    overflow-wrap: anywhere;
+  }
+
+  .card__actions {
+    flex-wrap: wrap;
+  }
+
+  .card__actions button {
+    flex: 1 1 110px;
+    min-height: 44px;
+  }
+}

@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { provideHttpClient } from '@angular/common/http';
+import { provideRouter, Router } from '@angular/router';
 import { provideTranslateService, TranslateService } from '@ngx-translate/core';
 import { App } from './app';
 import { routes } from './app.routes';
@@ -8,7 +9,11 @@ describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
-      providers: [provideRouter(routes), provideTranslateService({ fallbackLang: 'en' })],
+      providers: [
+        provideRouter(routes),
+        provideHttpClient(),
+        provideTranslateService({ fallbackLang: 'en' }),
+      ],
     }).compileComponents();
     const translate = TestBed.inject(TranslateService);
     translate.setTranslation('en', {
@@ -26,6 +31,7 @@ describe('App', () => {
   it('should render the login screen', async () => {
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
+    await TestBed.inject(Router).navigateByUrl('/login');
     await fixture.whenStable();
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
